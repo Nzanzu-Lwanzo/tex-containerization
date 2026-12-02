@@ -7,8 +7,6 @@ services:
       - "5173:5173"
     depends_on:
       - api
-    environment:
-      - VITE_SERVER_URI=${VITE_SERVER_URI}
 
   api:
     image: lwanzo/tex-backend:latest
