@@ -14,8 +14,8 @@ services:
     image: tex:server # lwanzo/tex-backend:latest
     container_name: tex-backend
     restart: always
-    expose:
-      - 5500
+    ports:
+      - "5500:500"
     environment:
       - ENV=prod
       - PORT=5500
