@@ -1,6 +1,6 @@
 services:
   web:
-    image: tex:dev # lwanzo/tex-frontend:latest
+    image: lwanzo/tex-frontend:latest
     container_name: tex-frontend
     restart: always
     ports:
@@ -11,7 +11,7 @@ services:
       - VITE_SERVER_URI=${VITE_SERVER_URI}
 
   api:
-    image: tex:server # lwanzo/tex-backend:latest
+    image: lwanzo/tex-backend:latest
     container_name: tex-backend
     restart: always
     ports:
@@ -41,7 +41,7 @@ services:
         "${REDIS_PASSWORD}",
       ]
     volumes:
-      - tex_storage:/data
+      - db:/data
     expose:
       - 6379
     healthcheck:
@@ -56,5 +56,5 @@ services:
       start_period: 10s
 
 volumes:
-  tex_storage:
+  db:
     driver: local
