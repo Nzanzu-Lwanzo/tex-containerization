@@ -1,0 +1,60 @@
+services:
+  web:
+    image: tex:dev # lwanzo/tex-frontend:latest
+    container_name: tex-frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+    environment:
+      - VITE_SERVER_URI=${VITE_SERVER_URI}
+
+  api:
+    image: tex:server # lwanzo/tex-backend:latest
+    container_name: tex-backend
+    restart: always
+    expose:
+      - 5500
+    environment:
+      - ENV=prod
+      - PORT=5500
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - REDIS_USERNAME=${REDIS_USERNAME}
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+
+  redis:
+    image: redis/redis-stack-server:7.4.0-v8
+    restart: unless-stopped
+    container_name: tex-redis
+    command:
+      [
+        "redis-stack-server",
+        "--save",
+        "20",
+        "1",
+        "--loglevel",
+        "warning",
+        "--requirepass",
+        "${REDIS_PASSWORD}",
+      ]
+    volumes:
+      - tex_storage:/data
+    expose:
+      - 6379
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'redis-cli --no-auth-warning -a "${REDIS_PASSWORD}" ping | grep -q PONG',
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  tex_storage:
+    driver: local
