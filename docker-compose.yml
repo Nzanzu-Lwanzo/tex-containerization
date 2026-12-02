@@ -15,7 +15,7 @@ services:
     container_name: tex-backend
     restart: always
     ports:
-      - "5500:500"
+      - "5500:5500"
     environment:
       - ENV=prod
       - PORT=5500
