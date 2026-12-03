@@ -1,0 +1,37 @@
+name: Deploy docker-compose.yml
+
+on:
+    push:
+        branches: ["main"]
+
+jobs:
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v6
+            - name: rsync copying comose file to the server
+              uses: burnett01/rsync-deployments@v8
+              with:
+                  switches: -avzr docker-compose.yml .
+                  remote_path: ${{ secrets.REMOTE_PATH }}
+                  remote_host: ${{ secrets.HOST }}
+                  remote_port: ${{ secrets.PORT }}
+                  remote_user: ${{ secrets.USER }}
+                  remote_key: ${{ secrets.SSH_KEY }}
+                  remote_key_pass: ${{ secrets.SSH_PASSPHRASE }}
+    
+    post-dep:
+        name: Deploy to Hetzner via SSH
+        runs-on: ubuntu-latest
+        needs: [deploy]
+        steps:
+        - name: SSH to Hetzner and deploy stack
+          uses: appleboy/ssh-action@v1.2.0
+          with:
+            host: ${{ secrets.HOST }} 
+            username: ${{ secrets.USER }}
+            key: ${{ secrets.SSH_KEY }}
+            passphrase: ${{ secrets.SSH_PASSPHRASE }}
+            port: ${{ secrets.PORT }}
+            script: |
+                docker compose up -d --force-recreate
