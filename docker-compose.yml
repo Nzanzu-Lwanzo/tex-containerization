@@ -51,6 +51,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+    networks:
+      - proxy-network
 
   postgres:
     image: postgres:18
