@@ -14,6 +14,8 @@ services:
     restart: always
     ports:
       - "5500:5500"
+    env_file:
+      - .env
     environment:
       - ENV=prod
       - PORT=5500
