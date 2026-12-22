@@ -123,6 +123,6 @@ networks:
   # Network to isolate the database from external connectivity
   # <api> can access the database through this network
   # and can be accessed by <web> through the proxy-network
-  api-db-network:
+  tex-api-db-network:
     internal: true
     name: tex-api-db-network
