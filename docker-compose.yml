@@ -53,6 +53,7 @@ services:
       start_period: 20s
     networks:
       - proxy-network
+      - tex-api-db-network
 
   postgres:
     image: postgres:18
@@ -75,6 +76,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 20s
+    networks:
+      - tex-api-db-network
 
   redis:
     image: redis/redis-stack-server:7.4.0-v8
@@ -105,6 +108,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 10s
+    networks:
+      - tex-api-db-network
 
 volumes:
   tex_pg:
@@ -114,3 +119,10 @@ volumes:
 networks:
   proxy-network:
     external: true
+
+  # Network to isolate the database from external connectivity
+  # <api> can access the database through this network
+  # and can be accessed by <web> through the proxy-network
+  api-db-network:
+    internal: true
+    name: tex-api-db-network
