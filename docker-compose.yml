@@ -36,6 +36,7 @@ services:
       - REDIS_PASSWORD=${REDIS_PASSWORD}
       - REDIS_USERNAME=${REDIS_USERNAME}
       - REDIS_HOST=redis
+      - GOOGLE_APPLICATION_CREDENTIAL=/app/firebase-service-key.json
     depends_on:
       - redis
       - postgres
@@ -54,6 +55,8 @@ services:
     networks:
       - proxy-network
       - tex-api-db-network
+    volumes:
+      - ./firebase-service-key.json:/app/firebase-service-key.json:ro
 
   postgres:
     image: postgres:18
