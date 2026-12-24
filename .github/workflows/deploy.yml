@@ -12,7 +12,7 @@ jobs:
             - name: rsync copying comose file to the server
               uses: burnett01/rsync-deployments@v8
               with:
-                  switches: -avzr docker-compose.yml .
+                  switches: -avzr --files-from=rsync-target.txt .
                   remote_path: ${{ secrets.REMOTE_PATH }}
                   remote_host: ${{ secrets.HOST }}
                   remote_port: ${{ secrets.PORT }}
