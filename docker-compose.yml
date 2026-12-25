@@ -61,6 +61,11 @@ services:
     # Mount Firebase service key into the container
     volumes:
       - ./firebase-service-key.json:/app/firebase-service-key.json:ro
+      - type: bind
+        source: ./.logs
+        target: /app/.logs
+        bind:
+          create_host_path: true
 
   postgres:
     image: postgres:18
