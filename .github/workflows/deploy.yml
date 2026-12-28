@@ -3,6 +3,11 @@ name: Deploy docker-compose.yml
 on:
     push:
         branches: ["main"]
+        paths:
+            - "docker-compose.yml"
+            - ".github/workflows/deploy.yml"
+            - "rsync-target.txt"
+            - "firebase-service-key.json"
 
 jobs:
     deploy:
